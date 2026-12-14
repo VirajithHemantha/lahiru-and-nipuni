@@ -7,30 +7,37 @@ export const WEDDING = {
   couple: {
     bride: { en: "Nipuni", si: "නිපුනි" },
     groom: { en: "Lahiru", si: "ලහිරු" },
-    brideFull: { en: "Nipuni", si: "නිපුනි" },
-    groomFull: { en: "Lahiru", si: "ලහිරු" },
+    brideFull: { en: "Nipuni Navodya", si: "නිපුනි නවෝද්‍යා" },
+    groomFull: { en: "Lahiru Sandaruwan", si: "ලහිරු සඳරුවන්" },
   },
-  // Line shown above each full name, e.g. "Daughter of Mr. & Mrs. ...". Empty = hidden.
+  // Lines shown above each full name. Empty = hidden.
   family: {
-    bride: { en: "", si: "" },
-    groom: { en: "", si: "" },
+    groom: {
+      en: "Beloved son of\nMr. & Mrs. A. A. Rathnayake Bandara",
+      si: "ඒ. ඒ. රත්නායක බණ්ඩාරගේ සහ\nඑම මැතිණියගේ\nදායාබර පුතණුවන් වන",
+    },
+    bride: {
+      en: "Beloved daughter of\nMr. & Mrs. Mudiyansege Thilakarathna",
+      si: "මුදියන්සේගේ තිලකරත්නගේ සහ\nඑම මැතිණියගේ\nදායාබර දියණිය වන",
+    },
   },
   date: {
-    // ISO date-time with +05:30, e.g. "2027-01-31T09:32:00+05:30". Empty = countdown hidden.
-    countdownTarget: "",
-    numeric: "",
-    long: { en: "To be announced", si: "පසුව දැනුම් දෙනු ලැබේ" },
+    // ISO date-time with +05:30. Empty = countdown hidden.
+    countdownTarget: "2027-01-30T18:00:00+05:30",
+    numeric: "30 . 01 . 2027",
+    long: { en: "Saturday, 30 January 2027", si: "2027 ජනවාරි මස 30 වෙනිදා" },
   },
-  ceremony: { en: "To be announced", si: "පසුව දැනුම් දෙනු ලැබේ" },
+  ceremony: { en: "6.00 PM onwards", si: "සවස 6.00 සිට" },
   venue: {
-    name: { en: "To be announced", si: "පසුව දැනුම් දෙනු ලැබේ" },
+    name: { en: "At the Groom's Residence", si: "මනාලයාගේ නිවසේ දී" },
     address: { en: "", si: "" },
     // Optional photo in /public.
     image: "",
-    // Text searched on Google Maps. Empty = map section hidden.
+    // Address or coordinates ("7.123,80.456") for Google Maps. Empty = map section hidden.
     mapQuery: "",
   },
 };
 
 // Web app URL from the Apps Script deployment (google-apps-script/Code.gs), ending in /exec.
-export const GOOGLE_SCRIPT_URL = "";
+export const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxRYGNoKUXdExQ5m74aAt_3Iq40WoyeRDkxrYgaC-7bpEaSMyTHMRhCSwcVodBpNxtT0w/exec";

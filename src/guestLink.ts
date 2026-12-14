@@ -1,24 +1,28 @@
 // Personalised links: {baseURL}/{guestName}, plus ?p=<prefix> when a title is needed.
 // "Dear" adds no title, so its link is just {baseURL}/{guestName}.
 
-import type { Lang } from "./wedding";
-
 interface Prefix {
   label: string;
   param: string;
   // Name as it reads in an English sentence.
   en: (name: string) => string;
-  // Name in the Sinhala dative ("to ..."), which is how the invitation uses it.
   si: (name: string) => string;
+  // How the Sinhala invitation says "you" to this guest.
+  youSi: string;
 }
 
+const YOU = { one: "ඔයා", two: "ඔයාලා දෙන්නා", all: "ඔයාලා ඔක්කොම" };
+
+// Used when the link has no guest name.
+export const EVERYONE_SI = YOU.all;
+
 export const PREFIXES: Prefix[] = [
-  { label: "Mr.", param: "mr", en: (n) => `Mr. ${n}`, si: (n) => `${n} මහතාට` },
-  { label: "Mrs.", param: "mrs", en: (n) => `Mrs. ${n}`, si: (n) => `${n} මහත්මියට` },
-  { label: "Miss", param: "miss", en: (n) => `Miss ${n}`, si: (n) => `${n} මෙනවියට` },
-  { label: "Mr. & Mrs.", param: "couple", en: (n) => `Mr. & Mrs. ${n}`, si: (n) => `${n} මහතාට සහ මහත්මියට` },
-  { label: "Family", param: "family", en: (n) => `${n} and Family`, si: (n) => `${n} ඇතුළු පවුලේ සැමට` },
-  { label: "Dear", param: "", en: (n) => n, si: (n) => `${n} ඔබට` },
+  { label: "Mr.", param: "mr", en: (n) => `Mr. ${n}`, si: (n) => `${n} මහතා`, youSi: YOU.one },
+  { label: "Mrs.", param: "mrs", en: (n) => `Mrs. ${n}`, si: (n) => `${n} මහත්මිය`, youSi: YOU.one },
+  { label: "Miss", param: "miss", en: (n) => `Miss ${n}`, si: (n) => `${n} මෙනවිය`, youSi: YOU.one },
+  { label: "Mr. & Mrs.", param: "couple", en: (n) => `Mr. & Mrs. ${n}`, si: (n) => `${n} මහතා සහ මහත්මිය`, youSi: YOU.two },
+  { label: "Family", param: "family", en: (n) => `${n} and Family`, si: (n) => `${n} ඇතුළු පවුලේ සැම`, youSi: YOU.all },
+  { label: "Dear", param: "", en: (n) => n, si: (n) => n, youSi: YOU.one },
 ];
 
 // Tidies spacing, and capitalises names written entirely in lower case.
@@ -41,7 +45,7 @@ export const buildGuestLink = (baseUrl: string, rawName: string, prefix: Prefix)
   return `${baseUrl}/${encodeName(slug)}${prefix.param ? `?p=${prefix.param}` : ""}`;
 };
 
-export const readGuest = (pathname: string, search: string): Record<Lang, string> | null => {
+export const readGuest = (pathname: string, search: string): { en: string; si: string; youSi: string } | null => {
   let name: string;
   try {
     name = normalizeName(decodeURIComponent(pathname.replace(/^\/+|\/+$/g, "")));
@@ -52,5 +56,5 @@ export const readGuest = (pathname: string, search: string): Record<Lang, string
 
   const param = new URLSearchParams(search).get("p") ?? "";
   const prefix = PREFIXES.find((p) => p.param === param) ?? PREFIXES[PREFIXES.length - 1];
-  return { en: prefix.en(name), si: prefix.si(name) };
+  return { en: prefix.en(name), si: prefix.si(name), youSi: prefix.youSi };
 };

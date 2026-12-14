@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, MapPin, Calendar, Clock, Send, Heart, X, Languages } from "lucide-react";
-import { readGuest } from "./guestLink";
+import { EVERYONE_SI, readGuest } from "./guestLink";
 import { STRINGS } from "./strings";
 import { GOOGLE_SCRIPT_URL, WEDDING, type Lang } from "./wedding";
 
@@ -622,7 +622,7 @@ export default function WeddingInvitation() {
 
                       {[
                         <div key="title" className="flex flex-col items-center">
-                          <h2 className="text-xl md:text-2xl font-bold tracking-[0.35em] bg-gradient-to-b from-[#d8b45f] to-[#8c6420] bg-clip-text text-transparent">
+                          <h2 className="text-xl md:text-2xl font-bold leading-snug tracking-wide bg-gradient-to-b from-[#d8b45f] to-[#8c6420] bg-clip-text text-transparent">
                             {t.blessing}
                           </h2>
                           <div className="mt-4 flex items-center justify-center gap-3" aria-hidden="true">
@@ -658,12 +658,17 @@ export default function WeddingInvitation() {
                           </h3>
                         </div>,
 
+                        <p key="story" className="mt-8 whitespace-pre-line text-[#6b5a40]">{t.story}</p>,
+
                         <div key="invite" className="mt-8 w-full rounded-2xl border border-dashed border-[#b98a2f]/45 bg-[#b98a2f]/[0.06] px-5 py-6 md:px-8 flex flex-col items-center">
-                          <p className="text-[#6b5a40]">{t.inviteBefore}</p>
-                          <p className="my-4 text-2xl md:text-3xl font-bold leading-snug text-[#8c6420] [overflow-wrap:anywhere]">
-                            {guest?.[lang] ?? t.inviteGuest}
-                          </p>
-                          <p className="text-[#6b5a40]">{t.inviteAfter}</p>
+                          {t.inviteBefore && <p className="text-[#6b5a40]">{t.inviteBefore}</p>}
+                          {(guest || t.inviteGuest) && (
+                            <p className="my-4 text-2xl md:text-3xl font-bold leading-snug text-[#8c6420] [overflow-wrap:anywhere]">
+                              {guest?.[lang] ?? t.inviteGuest}
+                            </p>
+                          )}
+                          <p className="text-[#6b5a40]">{t.inviteAfter.replace("{you}", guest?.youSi ?? EVERYONE_SI)}</p>
+                          <p className="mt-4 text-lg md:text-xl font-bold text-[#8c6420]">{t.inviteClosing}</p>
                         </div>,
                       ].map((block, i) => (
                         <motion.div
