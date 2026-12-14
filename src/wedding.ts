@@ -34,7 +34,7 @@ export const WEDDING = {
     // Optional photo in /public.
     image: "",
     // Address or coordinates ("7.123,80.456") for Google Maps. Empty = map section hidden.
-    mapQuery: "",
+    mapQuery: "8.245719909667969,80.14755249023438",
   },
 };
 
