@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+
+# Leftovers from earlier weddings that used this template (not used by this site)
+/code.gs
+/fix.cjs
+/scan-quotes.cjs
+/check_borders.py
+/remove_borders.py
+/matches.txt
+/no-font.txt
+/no-font-sinhala.txt
+/true-sinhala.txt
+/with-sinhala.txt
+/src/App_copy.tsx
+/src/IntroVideo_copy.tsx
